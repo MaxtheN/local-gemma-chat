@@ -1,0 +1,24 @@
+{
+  "name": "local-gemma-chat",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A protected, dependency-free browser chat gateway for a local Gemma model served by Ollama.",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MaxtheN/local-gemma-chat.git"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "keygen": "node scripts/generate-key.mjs",
+    "keygen:rotate": "node scripts/generate-key.mjs --rotate",
+    "check": "node --check server.mjs && node --check public/app.js && node --check test.mjs && node --check test-public.mjs && node --check scripts/generate-key.mjs",
+    "test": "npm run check",
+    "test:integration": "node test.mjs",
+    "test:public": "node test-public.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "UNLICENSED"
+}

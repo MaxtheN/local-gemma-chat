@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="description" content="A private chat with a locally hosted Gemma 4 model.">
+    <title>Gemma Local Chat</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><span></span></div>
+          <div>
+            <p class="eyebrow">LOCAL INFERENCE</p>
+            <h1>Gemma Chat</h1>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="model-status" title="Model connection status">
+            <span id="statusDot" class="status-dot"></span>
+            <span id="statusText">Checking model</span>
+          </div>
+          <button id="clearButton" class="icon-button" type="button" hidden>Clear</button>
+          <button id="lockButton" class="icon-button" type="button" hidden>Lock</button>
+        </div>
+      </header>
+
+      <section id="accessPanel" class="access-panel" aria-labelledby="accessTitle">
+        <div class="access-orbit" aria-hidden="true">
+          <div class="access-core"></div>
+        </div>
+        <p class="eyebrow">PROTECTED DEMO</p>
+        <h2 id="accessTitle">Enter your access key</h2>
+        <p class="access-copy">
+          This browser gets its own isolated device session. The shared key prevents unknown visitors from using the model's compute.
+        </p>
+        <form id="accessForm" class="access-form">
+          <label for="accessKey">Chat access key</label>
+          <div class="access-input-row">
+            <input
+              id="accessKey"
+              name="accessKey"
+              type="password"
+              inputmode="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Paste the 64-character key"
+              required
+            >
+            <button class="primary-button" type="submit">Unlock</button>
+          </div>
+          <p id="accessError" class="form-error" role="alert"></p>
+        </form>
+      </section>
+
+      <section id="chatPanel" class="chat-panel" aria-label="Gemma conversation" hidden>
+        <div id="messages" class="messages" aria-live="polite" aria-relevant="additions">
+          <div id="welcome" class="welcome">
+            <div class="welcome-mark" aria-hidden="true">G</div>
+            <p id="modelLabel" class="eyebrow">LOCAL GEMMA MODEL</p>
+            <h2>What can I help you think through?</h2>
+            <p>
+              Ask for explanations, writing help, ideas, or code. Responses are generated locally and may be inaccurate.
+            </p>
+            <div class="suggestions" aria-label="Suggested prompts">
+              <button type="button" data-prompt="Explain a complex idea to me in simple terms.">Explain an idea</button>
+              <button type="button" data-prompt="Help me improve a piece of writing. Ask me to paste it.">Improve writing</button>
+              <button type="button" data-prompt="Help me plan a small software project step by step.">Plan a project</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="activity" class="activity" hidden>
+          <div class="thinking-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <span id="activityText">Gemma is thinking</span>
+          <span id="elapsed">0s</span>
+        </div>
+
+        <form id="composer" class="composer">
+          <label class="sr-only" for="prompt">Message Gemma</label>
+          <textarea
+            id="prompt"
+            name="prompt"
+            rows="1"
+            maxlength="3000"
+            placeholder="Message Gemma…"
+            autocomplete="off"
+            required
+          ></textarea>
+          <button id="sendButton" class="send-button" type="submit" aria-label="Send message">
+            <span>Send</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+          <div class="composer-meta">
+            <span>Enter to send · Shift+Enter for a new line</span>
+            <span id="characterCount">0 / 3000</span>
+          </div>
+        </form>
+      </section>
+
+      <footer class="footer">
+        <span id="modelFooter">Powered by Gemma through Ollama</span>
+        <span class="footer-separator" aria-hidden="true">·</span>
+        <span>Prompts are not written to chat logs</span>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+.DS_Store
+.env
+.env.*
+.state/
+coverage/
+node_modules/
+npm-debug.log*
