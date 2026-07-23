@@ -51,7 +51,8 @@ const maxUpstreamBytes = 96 * 1024;
 const maxOutputBytes = 64 * 1024;
 const inferenceTimeoutMs = 120_000;
 const jobTtlMs = 5 * 60_000;
-const maxJobs = 12;
+const maxConcurrentGenerations = readInteger("CHAT_MAX_CONCURRENCY", 15, 1, 100);
+const maxJobs = maxConcurrentGenerations;
 const sessionTtlMs = 24 * 60 * 60_000;
 const maxSessions = 128;
 const sessionCookieName = "gemma_chat_session";
@@ -577,7 +578,7 @@ async function route(req, res) {
     if (!retryAfter) retryAfter = globalSubmitLimiter.consume("global");
     if (retryAfter) throw new HttpError(429, "Chat rate limit reached.", retryAfter);
     const messages = validateConversation(await readJsonBody(req));
-    if (activeGenerations >= 1) {
+    if (activeGenerations >= maxConcurrentGenerations) {
       throw new HttpError(429, "Gemma is answering another prompt. Try again shortly.", 2);
     }
 
@@ -696,5 +697,5 @@ process.on("SIGTERM", () => shutdown("SIGTERM"));
 
 server.listen(port, host, () => {
   console.log(`[chat] listening on http://${host}:${port}`);
-  console.log(`[chat] model=${model} access=device-session max-concurrency=1`);
+  console.log(`[chat] model=${model} access=device-session max-concurrency=${maxConcurrentGenerations}`);
 });

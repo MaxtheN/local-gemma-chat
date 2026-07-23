@@ -6,8 +6,8 @@ dependencies, connects to Ollama over loopback by default, and can optionally be
 shared through a temporary Cloudflare Quick Tunnel.
 
 This is a small trusted-sharing demo, not a production identity or multi-tenant
-chat system. It supports separate browser-device sessions while keeping one
-global generation slot for the local model.
+chat system. It supports separate browser-device sessions and a configurable
+number of simultaneous generations (15 by default).
 
 ## Highlights
 
@@ -16,8 +16,8 @@ global generation slot for the local model.
 - Isolated browser-device sessions using an HttpOnly cookie plus a separate
   device ID; jobs cannot be read across sessions.
 - Responsive dependency-free HTML, CSS, and JavaScript interface.
-- Strict request schemas, input/output bounds, rate limits, and one active
-  generation at a time.
+- Strict request schemas, input/output bounds, rate limits, and configurable
+  generation concurrency.
 - Async in-memory jobs keep slow inference away from the HTTP request timeout.
 - Security headers, same-origin checks, a static-file allowlist, and no CORS.
 - Optional Cloudflare Quick Tunnel exposes only the chat gateway—not Ollama,
@@ -103,6 +103,7 @@ Configuration is supplied through environment variables:
 | --- | --- | --- |
 | `CHAT_HOST` | `127.0.0.1` | Interface used by the Node gateway. |
 | `CHAT_PORT` | `3000` | Gateway TCP port. |
+| `CHAT_MAX_CONCURRENCY` | `15` | Maximum simultaneous generations (1–100). |
 | `CHAT_ACCESS_KEY_FILE` | `.state/chat.key` | File containing one 64-character hexadecimal key. |
 | `OLLAMA_BASE_URL` | `http://127.0.0.1:11434` | Trusted Ollama server; HTTP and HTTPS are accepted. |
 | `OLLAMA_MODEL` | `gemma4:26b-mlx` | Exact Gemma model tag sent to Ollama and shown in the UI. |

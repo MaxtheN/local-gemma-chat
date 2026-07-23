@@ -264,14 +264,8 @@ firstSubmission.finish();
 secondSubmission.finish();
 
 const submissions = await Promise.all([firstSubmission.result, secondSubmission.result]);
-const accepted = submissions.find(({ response }) => response.statusCode === 202);
-const concurrent = submissions.find(({ response }) => response.statusCode === 429);
-assert.ok(accepted, "Exactly one simultaneous submission should be accepted");
-assert.ok(concurrent, "The other simultaneous submission should be rate limited");
-assert.equal(submissions.filter(({ response }) => response.statusCode === 202).length, 1);
-assert.equal(submissions.filter(({ response }) => response.statusCode === 429).length, 1);
-assert.equal(concurrent.body.error, "Gemma is answering another prompt. Try again shortly.");
-assert.equal(concurrent.response.headers["retry-after"], "2");
+assert.equal(submissions.filter(({ response }) => response.statusCode === 202).length, 2);
+const accepted = submissions[0];
 assert.equal(accepted.response.statusCode, 202);
 assert.match(accepted.body.id, /^[a-f0-9]{32}$/);
 
